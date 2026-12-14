@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>院校模拟考生成Skill · 一键安装</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --ink:#1b1f24;
+  --ink-soft:#5a6470;
+  --line:#e6e2da;
+  --paper:#faf8f4;
+  --card:#ffffff;
+  --brick:#a8412c;
+  --brick-soft:#f4e6e1;
+  --green:#2f6d4f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px 80px}
+
+/* ===== 顶部 ===== */
+header{
+  position:sticky;top:0;z-index:9;
+  background:rgba(250,248,244,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.bar{max-width:820px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.04em;color:var(--ink-soft)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--brick);display:inline-block}
+.bar-btn{
+  font-size:13px;border:1px solid var(--ink);background:transparent;color:var(--ink);
+  padding:7px 16px;border-radius:999px;cursor:pointer;transition:.18s;
+  font-family:inherit;
+}
+.bar-btn:hover{background:var(--ink);color:#fff}
+
+/* ===== 首屏 ===== */
+.hero{padding:72px 0 48px}
+.kicker{
+  display:inline-block;font-size:12px;letter-spacing:.18em;
+  color:var(--brick);border:1px solid var(--brick-soft);
+  background:#fff;padding:4px 14px;border-radius:999px;margin-bottom:22px;
+}
+h1{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-weight:900;font-size:44px;line-height:1.28;letter-spacing:-.01em;margin-bottom:18px;
+}
+h1 em{font-style:normal;color:var(--brick)}
+.lede{font-size:16px;color:var(--ink-soft);max-width:640px}
+.lede strong{color:var(--ink);font-weight:500}
+
+/* ===== 卡片 ===== */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:26px 28px;margin-bottom:18px;
+}
+.card h2{
+  font-family:"Noto Serif SC",serif;font-size:19px;font-weight:700;
+  margin-bottom:6px;display:flex;align-items:center;gap:10px;
+}
+.num{
+  flex:0 0 26px;height:26px;border-radius:50%;
+  background:var(--brick);color:#fff;font-size:13px;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Sans SC",sans-serif;
+}
+.card .hint{font-size:13px;color:var(--ink-soft);margin:2px 0 14px 36px}
+
+.steps{list-style:none;margin-top:14px}
+.steps li{
+  display:flex;gap:12px;padding:9px 0;font-size:14.5px;
+  border-bottom:1px dashed var(--line);
+}
+.steps li:last-child{border-bottom:none}
+.steps .idx{
+  flex:0 0 20px;color:var(--brick);font-weight:500;font-size:13px;padding-top:2px;
+}
+
+/* 复制块 */
+.copybox{
+  background:#f6f4ef;border:1px solid var(--line);border-radius:10px;
+  padding:11px 14px;display:flex;align-items:center;gap:12px;margin-top:10px;
+}
+.copybox code{
+  flex:1;font-size:12.5px;color:var(--ink-soft);line-height:1.6;
+  word-break:break-all;
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+}
+.copy-btn{
+  flex:0 0 auto;font-size:12.5px;border:none;background:var(--ink);color:#fff;
+  padding:7px 14px;border-radius:7px;cursor:pointer;transition:.18s;font-family:inherit;
+}
+.copy-btn:hover{background:var(--brick)}
+.copy-btn.done{background:var(--green)}
+
+.block{
+  background:#f6f4ef;border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;margin-top:10px;
+}
+.block p{font-size:14px;color:var(--ink-soft);margin-bottom:8px}
+.block p:last-child{margin-bottom:0}
+.block p b{color:var(--ink);font-weight:500}
+
+/* 提示 */
+.note{
+  border-left:3px solid var(--brick);background:var(--brick-soft);
+  border-radius:0 10px 10px 0;padding:13px 16px;margin-top:14px;font-size:13.5px;color:#6d3a2a;
+}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{
+  font-size:12.5px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);
+  padding:5px 12px;border-radius:999px;
+}
+footer{
+  margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:12.5px;color:#98a0a8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+
+@media (max-width:600px){
+  .hero{padding:48px 0 32px}
+  h1{font-size:31px}
+  .card{padding:20px 18px}
+  .card .hint{margin-left:0}
+  .copybox{flex-direction:column;align-items:stretch;gap:8px}
+  .copy-btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="bar">
+    <div class="brand"><span class="dot"></span><span>洋姐新传 · 工具站</span></div>
+    <button class="bar-btn" onclick="copyRaw(this)">复制安装链接</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== 首屏 ===== -->
+  <section class="hero">
+    <span class="kicker">新 传 考 研 · 定 向 模 拟 卷</span>
+    <h1>院校模拟考生成<em>Skill</em><br>一句话安装，自动出卷</h1>
+    <p class="lede">
+      安装后上传<strong>目标院校历年真题</strong>和<strong>你的题库</strong>，
+      即可生成该院校风格的模拟考试卷：<strong>完整试题版 + 带出处的解析版</strong>。
+      全部题目与答案只来自你上传的题库，<strong>全程不联网搜题、不编造</strong>。
+    </p>
+  </section>
+
+  <!-- ===== 第 1 步 ===== -->
+  <div class="card">
+    <h2><span class="num">1</span><span>复制安装指令</span></h2>
+    <p class="hint">打开豆包 Work 对话，把下面这段话整段粘贴发送。</p>
+    <div class="block">
+      <p>请帮我安装这个技能：<b>https://raw.githubusercontent.com/yangspeak/---/refs/heads/main/SKILL.md</b></p>
+      <p>安装成功后，你就拥有「院校模拟考生成Skill」的能力：我会上传目标院校历年真题，再上传我的题库，你据此为我生成院校模拟考试卷，包含完整试题版与解析版。所有题目和答案只来自我上传的题库，不联网搜题、不编造。</p>
+    </div>
+    <div class="copybox">
+      <code id="promptText">请帮我安装这个技能：https://raw.githubusercontent.com/yangspeak/---/refs/heads/main/SKILL.md 安装成功后，你就拥有「院校模拟考生成Skill」的能力：我会上传目标院校历年真题，再上传我的题库，你据此为我生成院校模拟考试卷，包含完整试题版与解析版。所有题目和答案只来自我上传的题库，不联网搜题、不编造。</code>
+      <button class="copy-btn" onclick="copyEl('promptText',this)">复制</button>
+    </div>
+  </div>
+
+  <!-- ===== 第 2 步 ===== -->
+  <div class="card">
+    <h2><span class="num">2</span><span>等安装成功，上传两份文档</span></h2>
+    <p class="hint">豆包提示安装成功后，新开对话发送：调用【院校模拟考生成Skill】。</p>
+    <ul class="steps">
+      <li><span class="idx">①</span><span>目标院校历年真题文档（doc / txt / md 均可，用于匹配题型、题量、分值与命题风格）</span></li>
+      <li><span class="idx">②</span><span>你的题库文档（每道题须含：题干、难度、考点、教材定位、参考答案、出处）</span></li>
+    </ul>
+    <div class="note">
+      题库是唯一题目来源。缺字段或题量不足时，输出会标注「该部分内容暂缺，请补充题库」，不会替你编答案。
+    </div>
+  </div>
+
+  <!-- ===== 第 3 步 ===== -->
+  <div class="card">
+    <h2><span class="num">3</span><span>发送开始指令，拿试卷</span></h2>
+    <p class="hint">两份文档上传完毕后，发送下面任意一条。</p>
+    <div class="block">
+      <p><b>开始生成模拟卷</b>　—　按院校真题结构出一套完整卷</p>
+      <p><b>生成第2套，提高人工智能、AIGC 新媒体题目比例</b>　—　调高热点占比</p>
+      <p><b>实务部分优先考察新闻评论</b>　—　指定实务题型</p>
+    </div>
+    <p class="hint" style="margin:14px 0 0 0;">拿到【试题版】和【解析版】两段文本后，全选复制进 Word，保存即得试卷。</p>
+  </div>
+
+  <!-- ===== 说明 ===== -->
+  <div class="card">
+    <h2 style="font-size:17px;">常见问题</h2>
+    <ul class="steps" style="margin-top:10px">
+      <li><span class="idx">Q</span><span>在哪里安装？——仅在豆包 Work（doubao.com/work）支持通过链接安装技能，普通网页版豆包无法导入。</span></li>
+      <li><span class="idx">Q</span><span>会不会网上抄题？——不会，技能已强制关闭联网，素材只来自你上传的文档。</span></li>
+      <li><span class="idx">Q</span><span>能出几套？——可反复调用，技能会自动轮换题库题目，避免多套卷重复题干。</span></li>
+    </ul>
+    <div class="tagrow">
+      <span class="tag">新传考研</span>
+      <span class="tag">334 / 440</span>
+      <span class="tag">真题结构复刻</span>
+      <span class="tag">题库驱动</span>
+      <span class="tag">解析版带出处</span>
+    </div>
+  </div>
+
+  <footer>
+    <span>洋姐新传 · 院校模拟考生成Skill</span>
+    <span id="rawMini">yangspeak / SKILL.md</span>
+  </footer>
+
+</div>
+
+<script>
+var RAW = "https://raw.githubusercontent.com/yangspeak/---/refs/heads/main/SKILL.md";
+
+function flash(btn){
+  var old = btn.textContent;
+  btn.textContent = "已复制";
+  btn.classList.add("done");
+  setTimeout(function(){ btn.textContent = old; btn.classList.remove("done"); }, 1600);
+}
+
+function fallbackCopy(text, btn){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); flash(btn); } catch(e) { alert("复制失败，请手动选中文本复制"); }
+  document.body.removeChild(ta);
+}
+
+function copyEl(id, btn){
+  var text = document.getElementById(id).textContent;
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(function(){ flash(btn); }).catch(function(){ fallbackCopy(text, btn); });
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+
+function copyRaw(btn){
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(RAW).then(function(){ flash(btn); }).catch(function(){ fallbackCopy(RAW, btn); });
+  } else {
+    fallbackCopy(RAW, btn);
+  }
+}
+</script>
+</body>
+</html>
